@@ -1,0 +1,97 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Reenviar correo de confirmación{% endblock %}
+
+{% block body %}
+
+<div class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl border border-slate-200">
+
+        <div class="mb-8 text-center">
+
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-8 w-8 text-blue-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+
+                </svg>
+
+            </div>
+
+            <h1 class="text-3xl font-bold text-slate-800">
+                Reenviar confirmación
+            </h1>
+
+            <p class="mt-2 text-slate-500">
+                Introduce tu correo y te enviaremos un nuevo enlace de confirmación.
+            </p>
+
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="mb-6 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form, {
+            attr: {
+                class: 'space-y-5'
+            }
+        }) }}
+
+            <div>
+
+                {{ form_label(form.email, 'Correo electrónico', {
+                    label_attr: {
+                        class: 'mb-2 block text-sm font-medium text-slate-700'
+                    }
+                }) }}
+
+                {{ form_widget(form.email, {
+                    attr: {
+                        class: 'w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500'
+                    }
+                }) }}
+
+                {{ form_errors(form.email) }}
+
+            </div>
+
+            <button
+                type="submit"
+                class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700">
+
+                Reenviar correo
+
+            </button>
+
+        {{ form_end(form) }}
+
+        <div class="mt-8 border-t border-slate-200 pt-6 text-center">
+
+            <a href="{{ path('app_login') }}"
+               class="font-medium text-blue-600 hover:underline">
+
+                Volver al inicio de sesión
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

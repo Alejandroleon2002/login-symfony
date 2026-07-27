@@ -2,6 +2,12 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    default_locale: es
+
+    csrf_protection:
+        enabled: true
+        check_header: true
+
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 

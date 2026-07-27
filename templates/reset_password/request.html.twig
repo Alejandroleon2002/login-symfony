@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recuperar contraseña{% endblock %}
+
+{% block body %}
+
+<div class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl border border-slate-200">
+
+
+        <div class="mb-8 text-center">
+
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-8 w-8 text-blue-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm6-10V7a4 4 0 118 0v2"/>
+
+                </svg>
+
+            </div>
+
+
+            <h1 class="text-3xl font-bold text-slate-800">
+                Recuperar contraseña
+            </h1>
+
+
+            <p class="mt-3 text-sm text-slate-500">
+                Introduce tu correo y te enviaremos un enlace para cambiar tu contraseña.
+            </p>
+
+        </div>
+
+
+
+
+        {{ form_start(requestForm, {
+            attr: {
+                class: 'space-y-5'
+            }
+        }) }}
+
+
+            <div>
+
+                {{ form_label(requestForm.email, 'Correo electrónico', {
+                    label_attr: {
+                        class: 'mb-2 block text-sm font-medium text-slate-700'
+                    }
+                }) }}
+
+
+                {{ form_widget(requestForm.email, {
+                    attr: {
+                        class: 'w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100',
+                        placeholder: 'correo@ejemplo.com'
+                    }
+                }) }}
+
+            </div>
+
+
+
+            <button
+                class="w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white shadow-md transition hover:bg-blue-700 hover:shadow-lg">
+
+                Enviar enlace de recuperación
+
+            </button>
+
+
+        {{ form_end(requestForm) }}
+
+
+
+        <div class="mt-6 text-center">
+
+            <a href="{{ path('app_login') }}"
+               class="text-sm font-semibold text-blue-600 hover:underline">
+
+                Volver al inicio de sesión
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

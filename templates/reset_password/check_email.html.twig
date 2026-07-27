@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Comprueba tu correo
+{% endblock %}
+
+
+{% block body %}
+
+<div class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+
+
+<div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl border border-slate-200 text-center">
+
+
+<div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="h-8 w-8 text-blue-600"
+fill="none"
+viewBox="0 0 24 24"
+stroke="currentColor">
+
+<path stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 8h18a2 2 0 002-2V8a2 2 0 00-2-2H3a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+
+</svg>
+
+</div>
+
+
+
+<h1 class="text-2xl font-bold text-slate-800">
+Comprueba tu correo
+</h1>
+
+
+<p class="mt-4 text-slate-600">
+Si existe una cuenta asociada a ese correo,
+recibirás un enlace para restablecer tu contraseña.
+</p>
+
+
+<p class="mt-4 text-sm text-slate-500">
+El enlace tendrá una duración limitada por seguridad.
+</p>
+
+
+
+<a href="{{ path('app_login') }}"
+class="inline-block mt-6 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
+
+Volver al login
+
+</a>
+
+
+</div>
+
+</div>
+
+{% endblock %}

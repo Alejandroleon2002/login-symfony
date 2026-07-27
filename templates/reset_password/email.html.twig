@@ -1,0 +1,27 @@
+<h1>Restablecer contraseña</h1>
+
+<p>
+Has solicitado cambiar la contraseña de tu cuenta.
+</p>
+
+
+<p>
+Pulsa en el siguiente enlace para crear una nueva contraseña:
+</p>
+
+
+<p>
+<a href="{{ url('app_reset_password', {token: resetToken.token}) }}">
+Restablecer mi contraseña
+</a>
+</p>
+
+
+<p>
+Este enlace caduca en una hora.
+</p>
+
+
+<p>
+Si no has solicitado este cambio puedes ignorar este correo.
+</p>

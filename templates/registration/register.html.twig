@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Crear cuenta{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl border border-slate-200">
+
+        <div class="mb-8 text-center">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-8 w-8 text-blue-600"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 4a4 4 0 100 8 4 4 0 000-8zm0 10c-3.314 0-6 2.239-6 5v1h12v-1c0-2.761-2.686-5-6-5z"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-slate-800">
+                Crear cuenta
+            </h1>
+
+            <p class="mt-2 text-slate-500">
+                Completa el formulario para registrarte.
+            </p>
+        </div>
+
+        {% for flash_error in app.flashes('verify_email_error') %}
+            <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {{ flash_error }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(registrationForm, {
+            attr: {
+                class: 'space-y-5'
+            }
+        }) }}
+
+            <div>
+                {{ form_label(registrationForm.email, 'Correo electrónico', {
+                    label_attr: {
+                        class: 'mb-2 block text-sm font-medium text-slate-700'
+                    }
+                }) }}
+
+                {{ form_widget(registrationForm.email, {
+                    attr: {
+                        class: 'w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500'
+                    }
+                }) }}
+
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div>
+                {{ form_label(registrationForm.plainPassword, 'Contraseña', {
+                    label_attr: {
+                        class: 'mb-2 block text-sm font-medium text-slate-700'
+                    }
+                }) }}
+
+                {{ form_widget(registrationForm.plainPassword, {
+                    attr: {
+                        class: 'w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500'
+                    }
+                }) }}
+
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="flex items-start gap-3">
+                {{ form_widget(registrationForm.agreeTerms, {
+                    attr: {
+                        class: 'mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500'
+                    }
+                }) }}
+
+                <div class="text-sm text-slate-600">
+                    {{ form_label(registrationForm.agreeTerms) }}
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+            >
+                Crear cuenta
+            </button>
+
+        {{ form_end(registrationForm) }}
+
+        <div class="mt-8 border-t border-slate-200 pt-6 text-center">
+            <p class="text-sm text-slate-500">
+                ¿Ya tienes una cuenta?
+            </p>
+
+            <a href="{{ path('app_login') }}"
+               class="mt-2 inline-block font-medium text-blue-600 hover:underline">
+                Iniciar sesión
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

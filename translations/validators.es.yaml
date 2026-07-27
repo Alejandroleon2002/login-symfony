@@ -1,0 +1,7 @@
+This value should be false.: Este valor debe ser falso.
+This value should be true.: Este valor debe ser verdadero.
+This value should be identical to {{ compared_value }}.: Los valores deben coincidir.
+This value should be {{ compared_value }}.: El valor debe ser {{ compared_value }}.
+This value should be a valid email address.: Introduce un correo electrónico válido.
+The password fields must match.: Las contraseñas deben coincidir.
+This password should be at least {{ limit }} characters.: La contraseña debe tener al menos {{ limit }} caracteres.
